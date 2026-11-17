@@ -733,5 +733,76 @@
       });
     })();
   </script>
+<!-- ============ LIVE CHAT (AI assistant; same chat server as callsorclicks.com) ============ -->
+<style>
+.uc-chat-launch{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:#FF9900;color:#131A22;border:0;border-radius:999px;padding:8px 20px 8px 8px;font:800 1rem "Amazon Ember","Helvetica Neue",Helvetica,Arial,sans-serif;box-shadow:0 14px 34px -10px rgba(255,153,0,.7);cursor:pointer;transition:transform .15s}
+.uc-chat-launch:hover{transform:translateY(-2px)}
+.uc-chat-launch[hidden]{display:none}
+.uc-ico{width:40px;height:40px;border-radius:50%;background:#131A22;color:#FF9900;display:grid;place-items:center}
+.uc-lt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.uc-live{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.uc-dot{width:8px;height:8px;border-radius:50%;background:#1F9D55;box-shadow:0 0 0 0 rgba(31,157,85,.6);animation:ucpulse 2s infinite}
+@keyframes ucpulse{0%{box-shadow:0 0 0 0 rgba(31,157,85,.6)}70%{box-shadow:0 0 0 8px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
+@media (prefers-reduced-motion:reduce){.uc-dot{animation:none}}
+.uc-chat{position:fixed;right:20px;bottom:20px;z-index:61;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 40px));background:#fff;border:1px solid #DDDDDD;border-radius:12px;box-shadow:0 24px 60px -20px rgba(19,26,34,.55);display:flex;flex-direction:column;overflow:hidden;font-family:"Amazon Ember","Helvetica Neue",Helvetica,Arial,sans-serif}
+.uc-chat[hidden]{display:none}
+.uc-chat header{position:static;background:#131A22;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:none}
+.uc-chat header b{font-size:1.05rem}
+.uc-chat header b span{color:#FF9900}
+.uc-chat header small{display:block;color:#C7CED8;font-size:.78rem;margin-top:2px}
+.uc-chat header button{background:transparent;border:0;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
+.uc-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F3F3F3}
+.uc-msg{max-width:88%;padding:10px 13px;border-radius:10px;font-size:.95rem;line-height:1.5;white-space:pre-wrap;color:#232F3E}
+.uc-msg.bot{background:#fff;border:1px solid #DDDDDD;align-self:flex-start}
+.uc-msg.me{background:#232F3E;color:#fff;align-self:flex-end}
+.uc-form{display:flex;gap:8px;padding:12px;border-top:1px solid #DDDDDD;background:#fff;margin:0}
+.uc-form textarea{flex:1;font:inherit;font-size:.95rem;border:1px solid #C7CBC4;border-radius:6px;padding:9px 10px;resize:none;height:44px}
+.uc-form button{background:#FF9900;color:#131A22;border:0;border-radius:6px;font-weight:800;padding:0 16px;cursor:pointer}
+.uc-foot{font-size:.72rem;color:#565959;padding:0 12px 10px;background:#fff;margin:0}
+@media (max-width:520px){.uc-lt .uc-live{display:none}}
+</style>
+<button class="uc-chat-launch" type="button" id="uc-open" aria-label="Open live chat">
+  <span class="uc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></span>
+  <span class="uc-lt"><span>Questions?</span><span class="uc-live"><span class="uc-dot" aria-hidden="true"></span>Live chat</span></span>
+</button>
+<div class="uc-chat" id="uc-chat" role="dialog" aria-label="USA Connected TV assistant" hidden>
+  <header><div><b>USA <span>Connected TV</span></b><small>Live chat · AI assistant</small></div><button type="button" id="uc-close" aria-label="Close chat">&times;</button></header>
+  <div class="uc-log" id="uc-log"></div>
+  <form class="uc-form" id="uc-form"><label for="uc-in" style="position:absolute;left:-9999px">Your message</label><textarea id="uc-in" placeholder="Type your question…"></textarea><button type="submit">Send</button></form>
+  <p class="uc-foot">AI assistant. Pricing is a ballpark; Cory confirms every plan personally.</p>
+</div>
+<script>
+(function(){
+  var CHAT_ENDPOINT='https://rnc-chat.cory-1a2.workers.dev';
+  var LEAD_ENDPOINT='https://formspree.io/f/mnpdpver';
+  var $=function(id){return document.getElementById(id);};
+  var chat=$('uc-chat'),log=$('uc-log'),input=$('uc-in'),history=[],busy=false,started=false,dirty=false,timer=null;
+  var visit={site:'usaconnectedtv.com',page:location.pathname};
+  try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))visit[k]=q.get(k);});if(document.referrer)visit.referrer=document.referrer;}catch(e){}
+  function logChat(){clearTimeout(timer);if(!dirty)return;dirty=false;
+    var body=JSON.stringify(Object.assign({_subject:'USA Connected TV website chat',type:'chat',transcript:history.map(function(m){return (m.role==='user'?'Visitor: ':'Assistant: ')+m.content;}).join('\n\n')},visit));
+    try{fetch(LEAD_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:body}).catch(function(){});}catch(e){}}
+  window.addEventListener('pagehide',logChat);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')logChat();});
+  function add(role,text){var d=document.createElement('div');d.className='uc-msg '+(role==='user'?'me':'bot');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+  function open(){chat.hidden=false;$('uc-open').hidden=true;
+    if(!started){started=true;var hello='Hi! Want to see your business on streaming TV? Tell me what kind of business you run and the area you serve, and I’ll explain how it would work.';history.push({role:'assistant',content:hello});add('assistant',hello);}
+    input.focus();}
+  $('uc-open').addEventListener('click',open);
+  $('uc-close').addEventListener('click',function(){chat.hidden=true;$('uc-open').hidden=false;logChat();});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('uc-form').requestSubmit();}});
+  $('uc-form').addEventListener('submit',function(e){
+    e.preventDefault();var text=input.value.trim();if(!text||busy)return;
+    input.value='';add('user',text);history.push({role:'user',content:text});
+    busy=true;var pending=add('assistant','Thinking…');
+    fetch(CHAT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'usactv',messages:history})})
+      .then(function(r){if(!r.ok)throw 0;return r.json();})
+      .then(function(j){var reply=(j.text||'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').trim()||'Sorry, could you say that again?';
+        pending.textContent=reply;history.push({role:'assistant',content:reply});dirty=true;clearTimeout(timer);timer=setTimeout(logChat,30000);})
+      .catch(function(){pending.textContent='I can’t answer right now. Call Cory at 858-726-5524 or email cory@usaconnectedtv.com, and we’ll get back to you within one business day.';history.pop();})
+      .then(function(){busy=false;log.scrollTop=log.scrollHeight;});
+  });
+})();
+</script>
 </body>
 </html>
