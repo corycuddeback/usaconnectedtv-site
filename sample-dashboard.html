@@ -86,7 +86,7 @@
   }
 </style>
 </head>
-<body><script>window.__DEMO={"updated": "2026-11-30", "clients": {"demo": {"name": "Local Home Services Client", "sub": "Sponsored TV, United States", "dateRange": "Nov 1 - Nov 29, 2026", "impressions": 297566, "clicks": 21, "conversions": 212, "daily": [["2026-11-01", 0], ["2026-11-02", 0], ["2026-11-03", 0], ["2026-11-04", 12836], ["2026-11-05", 12505], ["2026-11-06", 12146], ["2026-11-07", 12470], ["2026-11-08", 12275], ["2026-11-09", 12674], ["2026-11-10", 12669], ["2026-11-11", 11569], ["2026-11-12", 11815], ["2026-11-13", 11893], ["2026-11-14", 11593], ["2026-11-15", 11335], ["2026-11-16", 11535], ["2026-11-17", 11238], ["2026-11-18", 11184], ["2026-11-19", 11465], ["2026-11-20", 8249], ["2026-11-21", 11309], ["2026-11-22", 11538], ["2026-11-23", 11578], ["2026-11-24", 11222], ["2026-11-25", 11501], ["2026-11-26", 11348], ["2026-11-27", 11118], ["2026-11-28", 11088], ["2026-11-29", 7413]], "reach": {"range": "Nov 1 - Nov 30, 2026", "viewers": 52560, "dist": [17121, 8329, 5093, 3482, 2658, 2059, 1700, 1418, 1108, 9593], "households": null, "hhFreq": 6.96}, "networks": [["Tubi", 72051], ["Vizio WatchFree+", 69205], ["Samsung TV Plus", 52319], ["Paramount / Pluto TV", 32699], ["Prime Video", 29476], ["The Roku Channel", 18705], ["Fire TV Channels", 4966], ["Philo", 3257], ["Amazon", 3214], ["Twitch", 2722]], "otherImps": 10210, "networkCount": 39}}};</script>
+<body><script>window.__DEMO={"updated": "2026-11-30", "clients": {"demo": {"name": "Local Home Services Client", "sub": "Sponsored TV, United States", "dateRange": "Nov 1 - Nov 29, 2026", "impressions": 297566, "clicks": 21, "conversions": 212, "daily": [["2026-11-01", 0], ["2026-11-02", 0], ["2026-11-03", 0], ["2026-11-04", 12836], ["2026-11-05", 12505], ["2026-11-06", 12146], ["2026-11-07", 12470], ["2026-11-08", 12275], ["2026-11-09", 12674], ["2026-11-10", 12669], ["2026-11-11", 11569], ["2026-11-12", 11815], ["2026-11-13", 11893], ["2026-11-14", 11593], ["2026-11-15", 11335], ["2026-11-16", 11535], ["2026-11-17", 11238], ["2026-11-18", 11184], ["2026-11-19", 11465], ["2026-11-20", 8249], ["2026-11-21", 11309], ["2026-11-22", 11538], ["2026-11-23", 11578], ["2026-11-24", 11222], ["2026-11-25", 11501], ["2026-11-26", 11348], ["2026-11-27", 11118], ["2026-11-28", 11088], ["2026-11-29", 7413]], "reach": {"range": "Nov 1 - Nov 30, 2026", "viewers": 52560, "households": null, "hhFreq": 6.96}, "networks": [["Tubi", 72051], ["Vizio WatchFree+", 69205], ["Samsung TV Plus", 52319], ["Paramount / Pluto TV", 32699], ["Prime Video", 29476], ["The Roku Channel", 18705], ["Fire TV Channels", 4966], ["Philo", 3257], ["Amazon", 3214], ["Twitch", 2722]], "otherImps": 10210, "networkCount": 39}}};</script>
 
 
 <!-- Login -->
@@ -179,9 +179,11 @@
           <div class="kpi"><div class="lbl">Unique viewers <span class="info">i</span></div><div class="val" id="viewers"></div></div>
           <div class="kpi"><div class="lbl">Avg. frequency <span class="info">i</span></div><div class="val" id="freq"></div></div>
         </div>
-        <div class="lbl" style="margin-bottom:6px" id="distLbl">Households by number of times they saw the ad</div>
-        <div class="fbars" id="fbars"></div>
-        <div class="flabels" id="flabels"></div>
+        <div class="kpis" style="border-top:1px solid #eef0f0;padding-top:16px;margin-bottom:0">
+          <div class="kpi"><div class="lbl">Days on air</div><div class="val" id="days"></div></div>
+          <div class="kpi"><div class="lbl">Avg. impressions / day</div><div class="val" id="perDay"></div></div>
+          <div class="kpi"><div class="lbl">Networks &amp; apps</div><div class="val" id="netCount"></div></div>
+        </div>
       </div>
       <div class="card" id="netCard">
         <h3>Impressions by network</h3>
@@ -243,13 +245,13 @@ function renderExtras(c){
     document.getElementById("rfRange").textContent = r.range;
     document.getElementById("hhKpi").style.display = r.households ? "" : "none";
     document.getElementById("hh").textContent = r.households ? fmt(r.households) : "";
-    document.getElementById("distLbl").textContent = (r.households ? "Households" : "Viewers") + " by number of times they saw the ad";
     document.getElementById("viewers").textContent = fmt(r.viewers);
     document.getElementById("freq").textContent = r.hhFreq.toFixed(1) + "x";
-    const mx = Math.max(...r.dist);
-    document.getElementById("fbars").innerHTML = r.dist.map(v=>`<div class="fbar"><span>${fmt(v)}</span><i style="height:${Math.max(2,Math.round(85*v/mx))}%"></i></div>`).join("");
-    document.getElementById("flabels").innerHTML = r.dist.map((v,i)=>`<div>${i===9?"10+":i+1}</div>`).join("");
   }
+  const on = c.daily.filter(d=>d[1]>0);
+  document.getElementById("days").textContent = on.length;
+  document.getElementById("perDay").textContent = on.length ? fmt(Math.round(on.reduce((a,b)=>a+b[1],0)/on.length)) : "\u2014";
+  document.getElementById("netCount").textContent = c.networkCount || "\u2014";
   if (hasNet){
     const tot = c.networks.reduce((a,b)=>a+b[1],0) + (c.otherImps||0);
     const mx = c.networks[0][1];
