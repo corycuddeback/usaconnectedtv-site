@@ -35,6 +35,20 @@
       '<p class="fine">*Amazon is not a sponsor of this promotion. Amazon gift cards are subject to Amazon’s gift card terms.</p>';
   }
 
+  function resultsBlock(ind) {
+    var r = ind.results;
+    if (!r) return "";
+    return '<section class="results" aria-labelledby="resTitle">' +
+      '<h2 id="resTitle" class="reach-title">' + esc(r.title) + "</h2>" +
+      '<p class="reach-sub">' + esc(r.intro) + "</p>" +
+      '<div class="res-stats">' + r.stats.map(function (s) {
+        return '<div class="res-stat"><strong>' + esc(s[0]) + "</strong><span>" + esc(s[1]) + "</span></div>";
+      }).join("") + "</div>" +
+      '<figure class="res-fig"><img src="' + esc(r.image) + '" alt="' + esc(r.imageAlt) + '" width="1300" height="755" loading="lazy"><figcaption>' + esc(r.caption) + "</figcaption></figure>" +
+      '<div class="res-offer"><p>' + esc(r.offer) + '</p><a class="btn btn-primary" data-cta="calendly" href="' + esc(r.book) + '" target="_blank" rel="noopener">Book a 15-minute call</a></div>' +
+      "</section>";
+  }
+
   function renderPanel() {
     if (!current) {
       panelEl.innerHTML = '<h2 class="picker-title">Pick your industry</h2><div class="picker">' +
@@ -48,6 +62,7 @@
     panelEl.innerHTML =
       '<p class="pitch-label">' + esc(ind.name) + "</p>" +
       '<p class="pitch">' + esc(ind.pitch) + "</p>" +
+      resultsBlock(ind) +
       '<h2 class="reach-title">Who we’d reach for you</h2>' +
       '<p class="reach-sub">A starting point. We tailor every list to your business, your service area and the time of year.</p>' +
       '<div class="groups">' + ind.groups.map(function (g) {

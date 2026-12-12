@@ -113,3 +113,15 @@ footer { background: var(--amz-navy-deep); color: #9AA1AB; text-align: center; }
 .cta-incentive { margin-top: 14px; color: #fff; font-size: 16px; }
 .cta-incentive strong { color: var(--amz-orange); }
 .fine { margin-top: 10px; font-size: 12.5px; color: var(--amz-text-muted); }
+
+/* Case study results (industries with a "results" entry) */
+.results { margin: -12px 0 56px; }
+.res-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--amz-navy); margin-bottom: 26px; }
+.res-stat { padding: 20px 18px 18px 0; border-bottom: 1px solid var(--amz-gray-line); }
+.res-stat strong { display: block; font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; color: var(--amz-orange-dark); line-height: 1.1; letter-spacing: -.5px; }
+.res-stat span { display: block; margin-top: 6px; font-size: 14.5px; color: #3A4553; max-width: 30ch; }
+.res-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--amz-gray-line); border-radius: 6px; box-shadow: 0 6px 24px rgba(19,26,34,.10); }
+.res-fig figcaption { font-size: 13px; color: var(--amz-text-muted); margin-top: 8px; }
+.res-offer { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; background: var(--wash); border-left: 4px solid var(--amz-orange); padding: 20px 24px; border-radius: 4px; }
+.res-offer p { font-size: 18px; font-weight: 700; max-width: 52ch; }
+@media (max-width: 760px) { .res-stats { grid-template-columns: 1fr 1fr; } }

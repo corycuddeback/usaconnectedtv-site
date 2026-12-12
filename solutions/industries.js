@@ -77,6 +77,21 @@ window.USA_INDUSTRIES = [
     slug: "hvac",
     name: "HVAC",
     pitch: "We reach homeowners in your service area whose house isn’t heating or cooling right, plus the people who just moved in and inherited someone else’s system.",
+    results: {
+      title: "Real results: a residential HVAC and plumbing client, October 2026",
+      intro: "Their :30 commercial ran on Prime Video, Tubi, The Roku Channel and 38 other streaming networks, aimed at homeowners Amazon had seen shopping for heating and home-repair products.",
+      stats: [
+        ["200,138", "commercials aired"],
+        ["73,863", "households reached"],
+        ["433", "offline conversions: households that visited their website after seeing the commercial, measured by Amazon"],
+        ["47", "QR code scans straight from the TV screen"]
+      ],
+      image: "/dashboard-hvac-oct.jpg",
+      imageAlt: "USA Connected TV client dashboard for a home services client, October 1–31, 2026: 200,138 impressions, 73,863 households reached, 433 off-Amazon conversions, 47 QR code scans, 41 streaming networks",
+      caption: "The client’s October dashboard. Client name hidden; cost is private to each client.",
+      offer: "300,000 commercials runs $7,500, with Amazon-measured reporting on households reached and website visits.",
+      book: "https://calendly.com/usaconnectedtv"
+    },
     groups: [
       {
         title: "Homeowners only",
