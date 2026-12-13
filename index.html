@@ -59,9 +59,6 @@
       line-height: 1;
       white-space: nowrap;
     }
-    .brand-wrap { display: flex; flex-direction: column; gap: 5px; text-decoration: none; }
-    .brand-powered { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C9CFD6; white-space: nowrap; }
-    .brand-powered strong { color: var(--amz-orange); font-weight: 800; }
     .brand-mark .usa { color: #FFFFFF; }
     .brand-mark .ctv { color: var(--amz-orange); }
     .nav-links {
@@ -179,21 +176,6 @@
       letter-spacing: 0.5px;
       line-height: 1;
       margin-top: -2px;
-    }
-
-    .powered-badge {
-      display: inline-flex; align-items: center; gap: 14px;
-      margin: 6px 0 26px; padding: 14px 28px;
-      border: 2px solid var(--amz-orange); border-radius: 999px;
-      background: rgba(255,153,0,0.10);
-    }
-    .powered-badge .pb-label { font-size: 15px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #E6E9ED; }
-    .powered-badge .pb-name { font-size: 34px; font-weight: 800; color: var(--amz-orange); line-height: 1; letter-spacing: 0.3px; }
-    @media (max-width: 640px) {
-      .powered-badge { gap: 10px; padding: 10px 20px; }
-      .powered-badge .pb-label { font-size: 12px; letter-spacing: 2px; }
-      .powered-badge .pb-name { font-size: 26px; }
-      .brand-powered { font-size: 10px; letter-spacing: 1px; }
     }
 
     /* ---------- Networks strip ---------- */
@@ -416,9 +398,7 @@
     .footer-brand { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
     .footer-brand .usa { color: #fff; }
     .footer-brand .ctv { color: var(--amz-orange); }
-    .footer-tag { font-size: 16px; color: #B6BCC4; margin-bottom: 14px; }
-    .footer-amz { color: #fff; font-weight: 600; }
-    .footer-amz strong { color: var(--amz-orange); font-weight: 800; }
+    .footer-tag { font-size: 14px; color: #B6BCC4; margin-bottom: 14px; }
     .footer-contact { font-size: 15px; color: #DDE2E8; margin-bottom: 18px; }
     .footer-contact a { color: var(--amz-orange); font-weight: 600; }
     .footer-contact a:hover { color: #FFB347; }
@@ -476,7 +456,7 @@
   <!-- ============ HEADER ============ -->
   <header>
     <div class="header-inner">
-      <a href="#top" class="brand-wrap"><span class="brand-mark"><span class="usa">USA </span><span class="ctv">Connected TV</span></span><span class="brand-powered">Powered by <strong>Amazon Ads</strong></span></a>
+      <a href="#top" class="brand-mark"><span class="usa">USA </span><span class="ctv">Connected TV</span></a>
       <nav class="nav-links" id="navLinks">
         <a href="#what">What is CTV</a>
         <a href="#why">Why Us</a>
@@ -496,15 +476,15 @@
     <div class="hero-inner">
       <div class="eyebrow-light">Connected TV Advertising</div>
       <h1>Your :30 commercial, on the <span class="accent">biggest screen in the house.</span></h1>
-      <div class="powered-badge">
-        <span class="pb-label">Powered by</span>
-        <span class="pb-name">Amazon Ads</span>
-      </div>
       <p class="lede">
         We put your business on streaming TV — non-skippable commercials inside the apps your
         customers already watch every night. Premium reach, local targeting, and you only pay
         for completed views.
       </p>
+      <div class="powered">
+        <span class="powered-by">Powered by</span>
+        <span class="amz-text">Amazon Ads</span>
+      </div>
     </div>
   </section>
 
@@ -712,7 +692,7 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand"><span class="usa">USA </span><span class="ctv">Connected TV</span></div>
-      <div class="footer-tag">Streaming TV Advertising · <span class="footer-amz">Powered by <strong>Amazon Ads</strong></span></div>
+      <div class="footer-tag">Streaming TV Advertising · Powered by Amazon Ads</div>
       <div class="footer-contact">
         <a href="tel:8587265524">858-726-5524</a>
         <span class="footer-sep">·</span>
