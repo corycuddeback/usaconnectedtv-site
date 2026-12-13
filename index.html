@@ -59,6 +59,15 @@
       line-height: 1;
       white-space: nowrap;
     }
+    .brand-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-decoration: none; }
+    .amz-badge { display: inline-flex; align-items: center; gap: 12px; background: #000; border-radius: 8px; padding: 9px 16px; }
+    .amz-badge-by { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; white-space: nowrap; }
+    .amz-badge img { display: block; height: 34px; width: auto; }
+    @media (max-width: 640px) {
+      .amz-badge { padding: 7px 12px; gap: 9px; }
+      .amz-badge-by { font-size: 10px; letter-spacing: 1.5px; }
+      .amz-badge img { height: 26px; }
+    }
     .brand-mark .usa { color: #FFFFFF; }
     .brand-mark .ctv { color: var(--amz-orange); }
     .nav-links {
@@ -437,26 +446,10 @@
   </style>
 </head>
 <body>
-<style>
-.lead-bar{background:linear-gradient(90deg,#131A22,#232F3E);border-bottom:3px solid #FF9900;color:#fff;font-family:"Amazon Ember","Helvetica Neue",Helvetica,Arial,sans-serif}
-.lead-bar-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;text-align:center}
-.lead-bar-q{font-size:1.25rem;font-weight:800;letter-spacing:-.01em}
-.lead-bar-q em{font-style:normal;color:#FF9900}
-.lead-bar-btn{display:inline-flex;align-items:center;gap:10px;background:#FF9900;color:#131A22;font-weight:800;font-size:1.05rem;text-decoration:none;padding:14px 26px;border-radius:999px;box-shadow:0 10px 26px -10px rgba(255,153,0,.8);transition:transform .15s,background .15s;white-space:nowrap}
-.lead-bar-btn:hover{background:#FFB340;transform:translateY(-1px)}
-@media (max-width:640px){.lead-bar-q{font-size:1.05rem}.lead-bar-btn{font-size:.98rem;padding:12px 20px;white-space:normal}}
-</style>
-<div class="lead-bar" role="region" aria-label="Pay-per-lead program">
-  <div class="lead-bar-in">
-    <span class="lead-bar-q">Would you rather have <em>a phone call</em> or an impression?</span>
-    <a class="lead-bar-btn" href="https://callsorclicks.com/?from=usaconnectedtv#estimate">Find out about pay-per-lead for your business &rarr;</a>
-  </div>
-</div>
-
   <!-- ============ HEADER ============ -->
   <header>
     <div class="header-inner">
-      <a href="#top" class="brand-mark"><span class="usa">USA </span><span class="ctv">Connected TV</span></a>
+      <a href="#top" class="brand-wrap"><span class="brand-mark"><span class="usa">USA </span><span class="ctv">Connected TV</span></span><span class="amz-badge"><span class="amz-badge-by">Powered by</span><img src="amazon-ads-logo.png" alt="Amazon Ads" width="432" height="111"></span></a>
       <nav class="nav-links" id="navLinks">
         <a href="#what">What is CTV</a>
         <a href="#why">Why Us</a>
