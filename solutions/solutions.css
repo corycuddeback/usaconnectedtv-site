@@ -125,3 +125,10 @@ footer { background: var(--amz-navy-deep); color: #9AA1AB; text-align: center; }
 .res-offer { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; background: var(--wash); border-left: 4px solid var(--amz-orange); padding: 20px 24px; border-radius: 4px; }
 .res-offer p { font-size: 18px; font-weight: 700; max-width: 52ch; }
 @media (max-width: 760px) { .res-stats { grid-template-columns: 1fr 1fr; } }
+
+/* Scroll cue from the hero down to the chosen industry */
+.hero-jump { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; background: var(--amz-orange); color: #131A22; font-weight: 800; font-size: 17px; line-height: 1.3; padding: 14px 22px; border-radius: 8px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.hero-jump:hover { filter: brightness(1.06); }
+.hero-jump .arrow { display: inline-block; font-size: 20px; animation: heroBounce 1.6s ease-in-out infinite; }
+@keyframes heroBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (prefers-reduced-motion: reduce) { .hero-jump .arrow { animation: none; } }

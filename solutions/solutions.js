@@ -74,10 +74,19 @@
     document.title = ind.name + " Advertising on Streaming TV | USA Connected TV";
   }
 
+  function renderJump() {
+    var j = document.getElementById("heroJump");
+    if (!j) return;
+    if (!current) { j.hidden = true; return; }
+    j.innerHTML = "Scroll down to see your " + esc(current.name) + ' audience <span class="arrow" aria-hidden="true">\u2193</span>';
+    j.hidden = false;
+  }
+
   function show(slug, how) {
     current = find(slug);
     renderTabs();
     renderPanel();
+    renderJump();
     if (current && how) track("industry_visit", { industry: current.slug, visit_source: how });
     if (window.USA_onRoute) window.USA_onRoute(href(current ? current.slug : null));
   }
@@ -92,6 +101,15 @@
   }
 
   document.addEventListener("click", function (e) {
+    var jump = e.target.closest ? e.target.closest("#heroJump") : null;
+    if (jump) {
+      e.preventDefault();
+      track("hero_jump_click", { industry: current ? current.slug : "none" });
+      var g = document.querySelector(".guide"), h = document.querySelector("header");
+      var off = (h ? h.offsetHeight : 0) + (g ? g.offsetHeight : 0) + 8;
+      window.scrollTo({ top: panelEl.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
+      return;
+    }
     var a = e.target.closest ? e.target.closest("a[data-slug], a[data-cta]") : null;
     if (!a) return;
     if (a.hasAttribute("data-cta")) { track("solutions_cta_click", { industry: current ? current.slug : "none", method: a.getAttribute("data-cta") }); return; }
